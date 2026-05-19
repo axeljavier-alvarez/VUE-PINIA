@@ -1,26 +1,21 @@
 import { defineStore } from "pinia";
-
-// const useCounterStore = defineStore('counter', {
-//     state: () => ({
-//         count: 0
-//     }),
-//     getters: {
-//         doubleCount: (state) => state.count * 2,
-//         tripleCount: (state) => state.count * 3
-//     },
-//     actions: {
-//         increment() {
-//             this.count++;
-//         },
-//         decrement(){
-//             this.count--;
-//         },
-//         reset(){
-//             this.count = 0;
-//         }
-//     }
-// })
+import { computed, ref } from "vue"
 
 export const useCounterStore = defineStore('counter', () => {
+    const _count = ref(0);
 
-});
+    const count = computed(() => _count.value );
+
+    function decrement(){
+        _count.value--;
+    }
+
+    function increment(){
+        _count.value++;
+    }
+    return {
+        count,
+        decrement,
+        increment 
+    }
+}); 
